@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HewanKu</title>
+  <meta
+    name="description"
+    content="HewanKu: buku alam interaktif untuk anak-anak. Gulir untuk bertemu satu per satu hewan, ketuk untuk melihat gerakan nyata dan mendengar cerita suara bahasa Indonesia."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script> -->
+</head>
+<body>
+  <a href="#daftar-hewan" class="skip-link">Lewati ke hewan pertama</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#atas" class="brand" aria-label="HewanKu, kembali ke atas">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18C5 10.5 11 5.5 19 5C18.5 13 13.5 19 6 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 18L13.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>HewanKu</span>
+      </a>
+
+      <nav id="chapterNav" class="topbar-nav" aria-label="Lompat ke hewan"></nav>
+
+      <button
+        id="voiceMuteBtn"
+        type="button"
+        class="voice-global-btn"
+        aria-pressed="false"
+        aria-label="Matikan suara narasi"
+      >
+        <span id="voiceMuteIcon" aria-hidden="true"></span>
+        <span id="voiceMuteLabel" class="voice-label">Suara Nyala</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero-intro" aria-labelledby="heroHeading">
+      <p class="hero-kicker">Buku Alam Interaktif Anak</p>
+      <h1 id="heroHeading" class="hero-title">Kenali hewan kecil di sekitar kita.</h1>
+      <p class="hero-subtitle">
+        Gulir pelan ke bawah untuk bertemu satu per satu hewan. Ketuk hewannya untuk melihat gerakan nyata dan mendengar penjelasan suara.
+      </p>
+      <a href="#hewan-belalang" class="hero-cta" data-scroll-to="#hewan-belalang">
+        Mulai dari Belalang
+      </a>
+
+      <div class="voice-picker-bar" aria-label="Pengaturan suara narasi">
+        <label for="voiceSelect" class="voice-picker-label">Pilihan suara:</label>
+        <select id="voiceSelect" class="voice-select" aria-label="Pilih suara narasi browser"></select>
+        <button id="previewVoiceBtn" type="button" class="voice-preview-btn">
+          Coba Suara
+        </button>
+        <p id="voicePickerNote" class="voice-picker-note">
+          Jika file rekaman ada di <code>assets/audio/</code>, suara asli akan diputar otomatis lebih dulu.
+        </p>
+      </div>
+    </section>
+
+    <div id="daftar-hewan" class="story-stream" aria-live="off">
+      <!-- Chapters injected by js/app.js -->
+    </div>
+  </main>
+
+  <div id="nightOverlay" class="night-overlay" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title">HewanKu</p>
+      <p id="footerCapacity" class="footer-copy">
+        Saat ini menampilkan 10 hewan interaktif dengan arsitektur data yang siap diperluas hingga 30 hewan.
+      </p>
+      <a href="#atas" class="back-top-btn" data-scroll-to="#atas">Kembali ke Atas</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
